@@ -781,8 +781,12 @@
    ],
    "name_fr": "Alcool",
    "sprite_size": [
-    67,
-    124
+    74,
+    122
+   ],
+   "stack_icons": [
+    "alcohol_box_2",
+    "alcohol_box_3"
    ],
    "names": {
     "en": "Alcohol",
@@ -866,8 +870,12 @@
    ],
    "name_fr": "Pièces automobiles",
    "sprite_size": [
-    124,
-    115
+    128,
+    98
+   ],
+   "stack_icons": [
+    "car_spare_parts_2",
+    "car_spare_parts_3"
    ],
    "names": {
     "en": "Car Parts",
@@ -1121,8 +1129,12 @@
    ],
    "name_fr": "Bijoux fantaisie",
    "sprite_size": [
-    124,
-    124
+    99,
+    117
+   ],
+   "stack_icons": [
+    "jewelry_pouch_2",
+    "jewelry_pouch_3"
    ],
    "names": {
     "en": "Costume Jewelry",
@@ -1753,8 +1765,8 @@
    ],
    "name_fr": "Figurine CollectiToy n°\\u00A03",
    "sprite_size": [
-    119,
-    222
+    108,
+    229
    ],
    "names": {
     "en": "CollectiToy #3 Figure",

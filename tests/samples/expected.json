@@ -58,10 +58,6 @@
     "trunk"
    ],
    [
-    "toy_3",
-    "trunk"
-   ],
-   [
     "vial_1",
     "trunk"
    ],
@@ -134,10 +130,6 @@
     "trunk"
    ],
    [
-    "toy_3",
-    "trunk"
-   ],
-   [
     "vial_1",
     "trunk"
    ],
@@ -170,10 +162,6 @@
     "trunk"
    ],
    [
-    "alcohol_box_1",
-    "trunk"
-   ],
-   [
     "car_parts_1",
     "bag"
    ],
@@ -184,14 +172,6 @@
    [
     "car_parts_8",
     "bag"
-   ],
-   [
-    "car_spare_parts_1",
-    "bag"
-   ],
-   [
-    "car_spare_parts_1",
-    "trunk"
    ],
    [
     "car_trinket_4",
@@ -245,10 +225,6 @@
     "bag"
    ],
    [
-    "car_spare_parts_1",
-    "bag"
-   ],
-   [
     "car_trinket_4",
     "bag"
    ],
@@ -274,12 +250,7 @@
   }
  },
  "grid_probe.jpg": {
-  "objects": [
-   [
-    "car_spare_parts_1",
-    "bag"
-   ]
-  ],
+  "objects": [],
   "zones": {
    "bag": "Bag"
   }
@@ -292,14 +263,6 @@
    ],
    [
     "alcohol_12",
-    "bag"
-   ],
-   [
-    "car_spare_parts_1",
-    "bag"
-   ],
-   [
-    "car_spare_parts_1",
     "bag"
    ],
    [
@@ -351,14 +314,6 @@
    ],
    [
     "alcohol_12",
-    "bag"
-   ],
-   [
-    "car_spare_parts_1",
-    "bag"
-   ],
-   [
-    "car_spare_parts_1",
     "bag"
    ],
    [

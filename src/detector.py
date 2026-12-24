@@ -224,7 +224,9 @@ class Detector:
         self.data = data
         self.catalog = json.loads((data/'catalog.json').read_text(encoding='utf-8'))
         self.items = {x['id']: x for x in self.catalog['items']}
-        self.templates = {key: template_variants(data/'icons'/f'{key}.png') for key in self.items}
+        # Icon name -> item id: some items have other icons in game once several of them are stacked.
+        self.icon_items = {icon: key for key, item in self.items.items() for icon in (key, *item.get('stack_icons', ()))}
+        self.templates = {icon: template_variants(data/'icons'/f'{icon}.png') for icon in self.icon_items}
         self.coarse_templates={}
         self.template_extents={}
         for key,variants in self.templates.items():
@@ -382,12 +384,12 @@ class Detector:
         message='  ·  '.join(f'{labels[k]} : {v}' for k,v in counts.items())+' collection item(s)'
         return Analysis(image,accepted,union,message,time.monotonic()-started,boxes,{k:labels[k] for k in boxes})
 
-    def item_candidates(self, key, coarse, gray, region):
-        variants = self.templates[key]
+    def item_candidates(self, icon, coarse, gray, region):
+        key, variants = self.icon_items[icon], self.templates[icon]
         candidates = []
         image, image_sq = coarse
         scores=np.full(image.shape,-1.,dtype=np.float32)
-        for shape,prepared in self.coarse_prepared[key]:
+        for shape,prepared in self.coarse_prepared[icon]:
             if shape[0]>=image.shape[0] or shape[1]>=image.shape[1]:continue
             match=masked_ccoeff_normed(image,image_sq,prepared)
             match[~np.isfinite(match)]=-1
@@ -396,7 +398,7 @@ class Detector:
         maxima=cv2.dilate(scores,np.ones((7,7),np.uint8))
         yy,xx=np.where((scores>=.58)&(scores>=maxima-1e-6))
         order=np.argsort(scores[yy,xx])[::-1][:80]
-        max_width,max_height=self.template_extents[key]
+        max_width,max_height=self.template_extents[icon]
         for index in order:
             x,y=int(xx[index])*2,int(yy[index])*2
             sx,sy=max(0,x-5),max(0,y-5)
@@ -426,8 +428,8 @@ class Detector:
         coarse-=float(coarse.mean())
         coarse=(coarse,coarse*coarse)
         candidates = []
-        # Each catalogue item is matched independently; the pool keeps the original item order.
-        for found in self.pool.map(lambda key: self.item_candidates(key, coarse, gray, region), self.templates):
+        # Each catalogue icon is matched independently; the pool keeps the original item order.
+        for found in self.pool.map(lambda icon: self.item_candidates(icon, coarse, gray, region), self.templates):
             candidates.extend(found)
         candidates.sort(reverse=True)
         accepted = []

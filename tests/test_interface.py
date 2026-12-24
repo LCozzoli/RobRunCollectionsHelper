@@ -208,11 +208,11 @@ with tempfile.TemporaryDirectory(prefix='tabs-check-') as td:
         capture=shots/'new.jpg';shutil.copy2(SAMPLES/'storage_1440.jpg',capture)
         assert wait_for(gui,lambda:gui.analysis is not None)
         gui.update()
-        assert len(gui.analysis.detections)==17
+        assert len(gui.analysis.detections)==16
         assert gui.tabs.select()==str(view) and len(view.visible_recipes)==34
         assert capture.exists() and not gui.delete_after.get()
         badge=gui.tabs.tab(gui.detection_tab,'text')
-        assert badge.startswith('Detection') and '●' in badge and '16' in badge, badge
+        assert badge.startswith('Detection') and '●' in badge and '15' in badge, badge
         detected={d.item['id'] for d in gui.analysis.detections}
         assert set(view.found)==detected
         assert str(view.found_button.cget('state'))=='normal'
@@ -229,7 +229,7 @@ with tempfile.TemporaryDirectory(prefix='tabs-check-') as td:
         assert gui.footer_bar.winfo_manager()=='pack', 'hint line back on Detection'
         side_region=[float(v) for v in str(gui.cards_canvas.cget('scrollregion')).split()]
         assert (gui.sets_scrollbar.winfo_manager()=='pack')==(side_region[3]>gui.cards_canvas.winfo_height()+1)
-        assert len(gui.canvas.find_withtag('detected-cell'))==17
+        assert len(gui.canvas.find_withtag('detected-cell'))==16
         assert not [i for i in gui.canvas.find_all() if gui.canvas.type(i)=='text'], 'no zone label over the capture'
         from PIL import ImageStat
         plain,dimmed=gui.preview_plain.convert('L'),gui.preview_image.convert('L')
@@ -238,17 +238,17 @@ with tempfile.TemporaryDirectory(prefix='tabs-check-') as td:
             cx,cy=int((box[0]+box[2])/2-ox),int((box[1]+box[3])/2-oy)
             assert dimmed.getpixel((cx,cy))==plain.getpixel((cx,cy)), 'kept cells keep their brightness'
         assert ImageStat.Stat(dimmed).mean[0]<ImageStat.Stat(plain).mean[0]*.9, 'other cells are darkened'
-        assert gui.status.cget('text').startswith('16 collection items')
-        assert gui.tier_chips['gold'].count+gui.tier_chips['purple'].count+gui.tier_chips['basic'].count==16
-        assert gui.location_chips['trunk'].count==16
+        assert gui.status.cget('text').startswith('15 collection items')
+        assert gui.tier_chips['gold'].count+gui.tier_chips['purple'].count+gui.tier_chips['basic'].count==15
+        assert gui.location_chips['trunk'].count==15
         gui.locations['trunk'].set(False);gui.refresh_results();gui.update()
         assert not gui.canvas.find_withtag('detected-cell')
         side=gui.cards_canvas
         assert 'hidden by the filters' in ' '.join(side.itemcget(i,'text') for i in side.find_withtag('message'))
         assert gui.count_label.cget('text')=='SETS IN PROGRESS  ·  0'
         gui.location_chips['trunk'].toggle();gui.update()
-        assert gui.locations['trunk'].get() and len(gui.canvas.find_withtag('detected-cell'))==17
-        passed('Returning clears the badge, 17 frames, no zone labels, unkept cells dimmed; chips filter by location')
+        assert gui.locations['trunk'].get() and len(gui.canvas.find_withtag('detected-cell'))==16
+        passed('Returning clears the badge, 16 frames, no zone labels, unkept cells dimmed; chips filter by location')
 
         sets,found=gui.collection_sets()
         detected_ids={d.item['id'] for d in gui.analysis.detections}
