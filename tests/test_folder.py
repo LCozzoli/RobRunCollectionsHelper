@@ -183,8 +183,8 @@ with tempfile.TemporaryDirectory(prefix='folder-cleanup-') as td:
     disk = detector.analyze(source)
     with Image.open(source) as image: memory = detector.analyze(image)
     assert sorted((d.item['id'],d.box) for d in disk.detections) == sorted((d.item['id'],d.box) for d in memory.detections)
-    assert len(disk.detections) == 17
-    passed('Reanalysis from memory matches file analysis: same 17 storage items and frames')
+    assert len(disk.detections) == 16
+    passed('Reanalysis from memory matches file analysis: same 16 storage items and frames')
 
 (OUT/'test_folder.json').write_text(json.dumps({'passed':True,'checks':checks},ensure_ascii=False,indent=2),encoding='utf8')
 print('ALL FOLDER/CLEANUP CHECKS PASSED',flush=True)

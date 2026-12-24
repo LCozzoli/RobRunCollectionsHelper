@@ -113,7 +113,8 @@ Right-click the screenshot to reanalyze or to set the bag / trunk areas by hand.
    active (lime) one. The position is cached, so later screenshots are faster.
 3. **Recognizing items.** Each slot is matched against the game's own item icons with OpenCV template matching
    (a coarse pass at half resolution, then a precise masked pass), in parallel threads. Visually similar
-   non-collection variants are used as negative examples, and uncertain matches are discarded.
+   non-collection variants are used as negative examples, and uncertain matches are discarded. Items whose icon
+   changes with the stack size (`stack_icons` in the catalogue) are recognized in every form.
 
 ## Languages
 
